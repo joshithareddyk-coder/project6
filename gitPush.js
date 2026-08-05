@@ -62,9 +62,10 @@ async function runGitPipeline() {
       fs,
       http,
       dir,
-      remote: "origin",
       url: "https://github.com/joshithareddyk-coder/project6.git",
-      ref: "main",
+      ref: "refs/heads/main",
+      remoteRef: "refs/heads/main",
+      onAuth: () => ({ username: process.env.GITHUB_TOKEN || "" })
     });
     console.log("🎉 Repository successfully pushed to GitHub!", pushResult);
   } catch (err) {
