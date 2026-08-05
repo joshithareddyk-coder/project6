@@ -56,6 +56,14 @@ async function runGitPipeline() {
   });
   console.log("✅ Commit created successfully with SHA:", sha);
 
+  await git.writeRef({
+    fs,
+    dir,
+    ref: "refs/heads/main",
+    value: sha,
+    force: true,
+  });
+
   console.log("🌐 Pushing main branch to remote https://github.com/joshithareddyk-coder/project6.git...");
   try {
     const pushResult = await git.push({
